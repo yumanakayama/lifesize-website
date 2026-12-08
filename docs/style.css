@@ -1,0 +1,77 @@
+:root {
+  color-scheme: light;
+  --ink: #202329;
+  --muted: #555d68;
+  --line: #dfe3e8;
+  --background: #f6f7f8;
+  --paper: #fff;
+  --accent: #245ea8;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--background);
+  font: 15px/1.9 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+}
+
+a { color: var(--accent); text-underline-offset: .22em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 3px; }
+.skip { position: absolute; inset: 12px auto auto 12px; z-index: 2; padding: 8px 16px; background: var(--paper); transform: translateY(-180%); }
+.skip:focus { transform: none; }
+.wrap { width: min(calc(100% - 48px), 820px); margin-inline: auto; }
+.site-header, .site-footer { background: var(--paper); }
+.site-header { border-bottom: 1px solid var(--line); }
+.header-inner, .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; }
+.header-inner { min-height: 76px; padding-block: 14px; }
+.wordmark { color: var(--ink); font-size: 21px; font-weight: 850; letter-spacing: .12em; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+nav a { color: var(--muted); font-size: 12px; font-weight: 600; text-decoration: none; }
+nav a:hover, nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; }
+
+.hero { padding: 76px 0 58px; }
+.hero h1 { margin: 0; font-size: clamp(40px, 10vw, 76px); line-height: 1.15; letter-spacing: .085em; font-weight: 850; }
+.reading { margin: 8px 0 24px; color: var(--muted); font-size: 13px; letter-spacing: .14em; }
+.tagline { margin: 0 0 16px; font-size: clamp(19px, 4vw, 27px); font-weight: 700; line-height: 1.6; }
+.intro { max-width: 670px; margin: 10px 0 0; color: var(--muted); }
+.section { border-top: 1px solid var(--line); padding: 36px 0 42px; }
+.section h2 { font-size: 21px; margin: 0 0 16px; }
+.section p { margin: 0 0 12px; }
+.links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.link-card { display: grid; align-content: center; gap: 8px; padding: 20px 24px; min-height: 100px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; text-decoration: none; }
+.link-card:hover, .mail:hover { border-color: var(--accent); }
+.link-card span { color: var(--muted); font-size: 13px; }
+.mail { display: inline-block; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); font-weight: 650; text-decoration: none; overflow-wrap: anywhere; }
+.section .note { color: var(--muted); margin: 12px 0 0; font-size: 13px; }
+
+.site-footer { border-top: 1px solid var(--line); padding-block: 26px 32px; }
+.site-footer p { margin: 0; color: var(--muted); font-size: 12px; }
+.doc { max-width: 760px; padding-block: 46px 60px; overflow-wrap: anywhere; }
+.back { font-size: 13px; }
+.doc h1 { font-size: clamp(26px, 5vw, 36px); line-height: 1.4; margin: 14px 0 8px; }
+.date { color: var(--muted); font-size: 13px; }
+.lead { margin-bottom: 28px; }
+.doc section { border-top: 1px solid var(--line); padding: 22px 0 16px; }
+.doc section h2 { margin: 0 0 10px; font-size: 18px; line-height: 1.55; }
+.doc section p { margin: 0 0 12px; }
+.doc ul { padding-inline-start: 1.5em; }
+.doc li { margin: 0 0 10px; }
+.table-wrap { margin: 14px 0 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 12px 14px; text-align: start; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { width: 30%; }
+tr:last-child :is(th, td) { border-bottom: 0; }
+#contact, #commerce { scroll-margin-top: 16px; }
+
+@media (max-width: 560px) {
+  .wrap { width: calc(100% - 36px); }
+  .header-inner, .footer-inner { flex-direction: column; align-items: flex-start; }
+  nav { gap: 6px 14px; }
+  .hero { padding: 46px 0 34px; }
+  .section { padding: 28px 0; }
+  .links { grid-template-columns: 1fr; gap: 10px; }
+  .link-card { padding: 14px 18px; min-height: 72px; }
+  .doc { padding-block: 30px 42px; }
+  th, td { padding: 8px 10px; }
+}
