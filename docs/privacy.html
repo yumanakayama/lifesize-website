@@ -24,6 +24,7 @@
     <a class="back" href="index.html">‹ トップページ</a>
     <h1>プライバシーポリシー</h1>
     <p class="date">制定日・発効日 <time datetime="2026-12-09">2026年12月9日</time></p>
+    <p class="date">最終改定日 <time datetime="2026-12-12">2026年12月12日</time></p>
     <p class="lead">LIFESIZE（以下「本アプリ」）は、日本国内向けの個人運営サービスです。運営者は、本アプリと公式サイトの利用に伴う情報を、以下のとおり取り扱います。</p>
 
     <section>
@@ -55,7 +56,7 @@
 
     <section>
       <h2>4. クラウドバックアップと引き継ぎ</h2>
-      <p>初回の手動バックアップ時は、確認画面で「同意して保存」を押すと保存を開始します。同意は端末に保存され、以後もバックアップは利用者が操作したときに行います。体重・食事・運動・メモ・歩数、AI診断結果と質問・設定、登録種目、トレーナー情報、プロフィール、アプリの設定などはSupabaseに、食事写真とトレーナー写真は非公開のCloudflare R2に保存します。歩数に基づくAI診断結果と、歩数を使用したか不明な過去のAI診断結果も含まれます。ゲスト認証、契約、利用枠、タイマーの設定・履歴・状態は引き継がれません。</p>
+      <p>初回の手動バックアップ時は、確認画面で「同意して保存」を押すと保存を開始します。同意は端末に保存し、SupabaseにもゲストID、同意の用途、案内文の版、同意日時を記録します。バックアップの保存時にはサーバー側で同意を確認し、以後のバックアップも利用者が操作したときに行います。体重・食事・運動・メモ・歩数、AI診断結果と質問・設定、登録種目、トレーナー情報、プロフィール、アプリの設定などはSupabaseに、食事写真とトレーナー写真は非公開のCloudflare R2に保存します。歩数に基づくAI診断結果と、歩数を使用したか不明な過去のAI診断結果も含まれます。ゲスト認証、契約、利用枠、タイマーの設定・履歴・状態は引き継がれません。</p>
       <p>ゲストIDごとに最新のバックアップ1件を、最後に正常に保存した日から1年間保持します。Standardを解約しても期限までは保持し、復元による期限延長はありません。保存期限が過ぎるか、所有者がアプリから削除すると、対象の引き継ぎコードによる復元が停止し、記録と写真は順次削除されます。</p>
       <p>引き継ぎコードを持つ方は有効期間内に復元できるため、コードはアプリ外の安全な場所に保管してください。バックアップの更新が成功すると新しいコードが発行され、以前のコードは無効になります。</p>
       <p>クラウド保存をやめる場合は、新たな保存操作を行わず、「バックアップ・引き継ぎ」から保存済みのバックアップを削除できます。この操作では端末内の記録と同意情報は残ります。バックアップの同意情報も消去する操作は、設定の「すべてのデータを削除する」です。端末内の記録も消去されるため、同意の撤回やデータの取り扱いについては、お問い合わせ窓口にご相談いただけます。</p>
@@ -67,9 +68,10 @@
         <li><strong>Supabase</strong>　ゲスト認証、アクセス制御、契約と利用回数の管理、AI診断の中継、記録のバックアップを処理します。主データベースはプロジェクトで選択した地域に保管され、サーバー処理や運用支援は国外で行われる場合があります。 <a href="https://supabase.com/legal/customer-resources/data-processing-addendum">Supabaseのデータ処理条件</a>・<a href="https://supabase.com/legal/privacy-resources/data-residency-and-transfers-faq">データ所在地</a></li>
         <li><strong>Cloudflare R2</strong>　食事と専属トレーナーのバックアップ写真を非公開で保管します。歩数やAI診断結果などの記録データの保管先はSupabaseです。本番の写真保存先はアジア太平洋（APAC）と表示されており、この地域表示は日本国内の保管を保証するものではありません。 <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">Cloudflareのデータ処理条件</a>・<a href="https://developers.cloudflare.com/r2/reference/data-location/">R2のデータ所在地</a></li>
         <li><strong>OpenAI</strong>　同意を得たAI診断を処理します。本アプリはOpenAIの共通API接続先を利用しており、日本国内に処理地域を限定する設定は使用していません。 <a href="https://openai.com/policies/data-processing-addendum/">OpenAIのデータ処理条件</a></li>
-        <li><strong>Apple・RevenueCat</strong>　Appleは決済を、RevenueCatはゲストIDと商品・取引・契約情報を使った契約確認を扱います。RevenueCatに歩数、食事・運動の記録、写真、AI診断内容を送信しません。RevenueCatは顧客データを米国のデータセンターへ送信すると案内しています。 <a href="https://www.revenuecat.com/dpa">RevenueCatのデータ処理条件</a>・<a href="https://www.revenuecat.com/privacy">プライバシーポリシー</a></li>
+        <li><strong>Apple・RevenueCat</strong>　Appleは決済を、RevenueCatはゲストIDと商品・取引・契約情報を使った契約確認を扱います。RevenueCatは購入履歴、ゲストIDごとの接続状況、取引や通信から得た国の情報を使って、購入、稼働顧客、国別の状況を集計します。契約情報などをやり取りする際、iOSから取得できる場合は、アプリ提供元ごとの端末識別子（IDFV）がRevenueCatへの通信に含まれます。RevenueCatでの端末識別子の取り扱いには、同社のデータ処理条件が適用されます。RevenueCatに歩数、食事・運動の記録、写真、AI診断内容を送信しません。RevenueCatは顧客データを米国のデータセンターへ送信すると案内しています。 <a href="https://www.revenuecat.com/dpa">RevenueCatのデータ処理条件</a>・<a href="https://www.revenuecat.com/privacy">プライバシーポリシー</a></li>
         <li><strong>GitHub Pages</strong>　公式サイトを配信します。GitHubはセキュリティのため、訪問時のIPアドレスを記録します。公式サイトに独自のアクセス解析や広告は設置していません。 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pagesの情報収集</a></li>
       </ul>
+      <p>Supabaseでは、通信やエラーの状況を確認し、障害対応と不正利用防止を行うため、IPアドレス、通信元の国コード、端末やアプリの環境を示す情報、応答状態、サーバー側の処理時間などを運用ログに記録します。ログの保存期間は利用プランとログの種類に応じます。Supabaseの公開仕様では、Freeプランの標準のAPI・データベースログの保持期間は1日です。 <a href="https://supabase.com/pricing">Supabaseのプラン別ログ保持条件</a></p>
       <p>データの処理や保管が日本国外で行われる場合があります。運営者はサービス提供に必要な範囲で情報を取り扱い、法令に従って委託先を監督し、必要な情報の提供と手続きを行います。通信の暗号化、認証・アクセス制限、写真の非公開保管などの対策を講じます。</p>
     </section>
 
